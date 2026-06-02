@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --tile: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #87CEEB;
+  font-family: 'Quicksand', sans-serif;
+  color: #3D2817;
+  overflow-x: hidden;
+  -webkit-font-smoothing: auto;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+img, svg { image-rendering: pixelated; }
+
+body {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><rect x='6' y='4' width='4' height='4' fill='%23F5E6C8' stroke='%233D2817' stroke-width='2'/><rect x='10' y='8' width='4' height='12' fill='%23F5E6C8' stroke='%233D2817' stroke-width='2'/><rect x='14' y='20' width='8' height='4' fill='%23F5E6C8' stroke='%233D2817' stroke-width='2'/></svg>") 4 4, auto;
+}
+
+/* Pixel-perfect borders inspired by RPG UI */
+.pixel-panel {
+  position: relative;
+  background: #F5E6C8;
+  color: #3D2817;
+  border: 4px solid #3D2817;
+  box-shadow:
+    0 0 0 4px #C99563,
+    0 0 0 8px #5A371F,
+    6px 12px 0 8px rgba(0,0,0,0.35);
+  font-family: 'VT323', monospace;
+}
+
+.pixel-panel::before, .pixel-panel::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #F2C94C;
+  border: 2px solid #5A371F;
+}
+.pixel-panel::before { top: -8px; left: -8px; }
+.pixel-panel::after { bottom: -8px; right: -8px; }
+
+.pixel-card {
+  background: linear-gradient(180deg, #F5E6C8 0%, #E3CC9E 100%);
+  border: 4px solid #5A371F;
+  box-shadow: inset 0 0 0 2px #F8F0DA, 6px 6px 0 0 rgba(0,0,0,0.35);
+  position: relative;
+}
+
+.pixel-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'VT323', monospace;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(180deg, #F2D43D 0%, #C99216 100%);
+  color: #3D2817;
+  border: 3px solid #5A371F;
+  box-shadow:
+    inset 0 2px 0 0 #FBEA9F,
+    inset 0 -3px 0 0 #8B6310,
+    4px 4px 0 0 #3D2817;
+  text-shadow: 0 2px 0 rgba(255,255,255,0.4);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  cursor: pointer;
+}
+.pixel-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    inset 0 2px 0 0 #FBEA9F,
+    inset 0 -3px 0 0 #8B6310,
+    6px 6px 0 0 #3D2817;
+}
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 0 2px 0 0 #FBEA9F,
+    inset 0 -3px 0 0 #8B6310,
+    2px 2px 0 0 #3D2817;
+}
+
+.pixel-title {
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 0.02em;
+  text-shadow:
+    3px 3px 0 #3D2817,
+    -1px -1px 0 #3D2817,
+    1px -1px 0 #3D2817,
+    -1px 1px 0 #3D2817,
+    0 0 16px rgba(245, 217, 71, 0.5);
+}
+
+.pixel-display {
+  font-family: 'VT323', monospace;
+}
+
+.script-accent {
+  font-family: 'Caveat', cursive;
+}
+
+/* Sky gradient layered */
+.sky-day {
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.5) 0%, transparent 50%),
+    linear-gradient(180deg, #BCEAFB 0%, #87CEEB 50%, #C5E5A3 100%);
+}
+.sky-dusk {
+  background: linear-gradient(180deg, #6E5FB1 0%, #C58DAA 40%, #E89E70 70%, #5C4A8F 100%);
+}
+.sky-night {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(46, 32, 90, 0.6) 0%, transparent 60%),
+    linear-gradient(180deg, #070D24 0%, #1A1E48 50%, #2E1F4A 100%);
+}
+
+/* Animated background for night sparkles */
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, white, transparent),
+    radial-gradient(1px 1px at 28% 8%, white, transparent),
+    radial-gradient(1px 1px at 44% 24%, #FFF8C4, transparent),
+    radial-gradient(2px 2px at 62% 10%, white, transparent),
+    radial-gradient(1px 1px at 78% 30%, white, transparent),
+    radial-gradient(1px 1px at 90% 14%, #FFFCE3, transparent),
+    radial-gradient(1px 1px at 18% 40%, white, transparent),
+    radial-gradient(1px 1px at 56% 48%, #FFF8C4, transparent),
+    radial-gradient(1px 1px at 84% 44%, white, transparent),
+    radial-gradient(1px 1px at 36% 60%, white, transparent),
+    radial-gradient(2px 2px at 70% 56%, #FFF8C4, transparent),
+    radial-gradient(1px 1px at 8% 52%, white, transparent);
+}
+
+/* Pixelated ground tile */
+.tile-grass {
+  background:
+    radial-gradient(circle at 25% 30%, #97D85B 0 1px, transparent 1px),
+    radial-gradient(circle at 70% 60%, #5DA42A 0 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, #346618 0 1px, transparent 1px),
+    linear-gradient(180deg, #7CBB3A 0%, #4F8C28 100%);
+  background-size: 32px 32px, 32px 32px, 32px 32px, 100% 100%;
+}
+
+.tile-dirt {
+  background:
+    radial-gradient(circle at 20% 40%, #5A371F 0 2px, transparent 2px),
+    radial-gradient(circle at 70% 70%, #C99563 0 2px, transparent 2px),
+    linear-gradient(180deg, #B47A4A 0%, #8B5A2B 100%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+.tile-water {
+  background:
+    repeating-linear-gradient(90deg, #3D6FC0 0 8px, #5288D8 8px 16px),
+    linear-gradient(180deg, #3D6FC0 0%, #1F4A95 100%);
+  background-blend-mode: overlay;
+}
+
+/* Pixel cloud */
+.cloud {
+  position: absolute;
+  width: 96px;
+  height: 32px;
+  background: white;
+  border-radius: 100px;
+  filter: drop-shadow(0 6px 0 rgba(0,0,0,0.05));
+  opacity: 0.95;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+.cloud::before { width: 48px; height: 48px; top: -16px; left: 12px; }
+.cloud::after { width: 40px; height: 40px; top: -12px; right: 14px; }
+
+/* Scanline-like overlay */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0 2px, transparent 2px 4px);
+  mix-blend-mode: multiply;
+}
+
+/* Animated grass tufts */
+.grass-tuft {
+  width: 12px;
+  height: 14px;
+  background: linear-gradient(180deg, #97D85B 0%, #4F8C28 100%);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform-origin: bottom center;
+}
+
+/* Smooth scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #F2C94C, #E84A4A, #7BC74D);
+  z-index: 9999;
+  transform-origin: 0%;
+}
+
+/* hide scrollbar nicely */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #3D2817; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #C99216, #8B6310);
+  border: 2px solid #3D2817;
+}
+
+/* Junimo glow on hover */
+.junimo-glow {
+  filter: drop-shadow(0 0 0 transparent);
+  transition: filter 200ms ease;
+}
+.junimo-glow:hover {
+  filter: drop-shadow(0 0 12px #FFF8C4) drop-shadow(0 0 24px rgba(123, 199, 77, 0.8));
+}
+
+/* Floating wood sign */
+.wood-sign {
+  background:
+    repeating-linear-gradient(0deg, #8B5A3C 0 6px, #6F4528 6px 8px),
+    #8B5A3C;
+  border: 4px solid #3D2817;
+  box-shadow: inset 0 0 0 2px #C99563, 6px 6px 0 0 rgba(0,0,0,0.35);
+  color: #F5E6C8;
+  font-family: 'VT323', monospace;
+}
+
+/* Bonfire flames */
+.flame {
+  background: radial-gradient(circle at 50% 80%, #FFB347 0%, #FF7733 40%, #C7421F 75%, transparent 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  filter: blur(0.5px);
+  mix-blend-mode: screen;
+}
+
+/* Glass-like menu */
+.glass-menu {
+  background: rgba(245, 230, 200, 0.92);
+  backdrop-filter: blur(2px);
+  border: 4px solid #5A371F;
+  box-shadow: inset 0 0 0 2px #F8F0DA, 8px 8px 0 0 rgba(0,0,0,0.4);
+}
+
+/* Bouncing arrow */
+@keyframes arrowBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.arrow-bounce { animation: arrowBounce 1s ease-in-out infinite; }
+
+/* Selection highlight */
+::selection {
+  background: #F2C94C;
+  color: #3D2817;
+}
